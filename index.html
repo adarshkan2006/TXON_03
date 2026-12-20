@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow | TXON_03</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="navbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>TaskFlow <span class="brand-sep">|</span> <span class="brand-tag">TXON_03</span></h1>
+      </div>
+      <div class="stats" aria-label="Task summary">
+        <div class="stat-pill">
+          <span class="stat-label">Total</span>
+          <strong id="total-count">0</strong>
+        </div>
+        <div class="stat-pill stat-active">
+          <span class="stat-label">Active</span>
+          <strong id="active-count">0</strong>
+        </div>
+        <div class="stat-pill stat-done">
+          <span class="stat-label">Completed</span>
+          <strong id="completed-count">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <section class="composer" aria-label="Add new task">
+        <form id="task-form" class="task-form" novalidate>
+          <div class="input-group">
+            <label for="task-input" class="sr-only">Task description</label>
+            <input
+              id="task-input"
+              type="text"
+              placeholder="What needs to be done?"
+              autocomplete="off"
+              maxlength="140"
+            />
+            <label for="priority-select" class="sr-only">Priority</label>
+            <select id="priority-select" aria-label="Task priority">
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+            <button type="submit" class="btn-primary">Add Task</button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="Filter and search tasks">
+        <div class="filter-tabs" role="tablist" aria-label="Task filters">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="tab-count" id="tab-all">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+            Active <span class="tab-count" id="tab-active">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+            Completed <span class="tab-count" id="tab-completed">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="history" role="tab" aria-selected="false">
+            History <span class="tab-count" id="tab-history">0</span>
+          </button>
+        </div>
+
+        <div class="toolbar-right">
+          <label for="search-input" class="sr-only">Search tasks or history</label>
+          <input id="search-input" type="search" placeholder="Search tasks..." autocomplete="off" />
+          <button type="button" id="clear-completed" class="btn-ghost" disabled>
+            Clear Completed
+          </button>
+        </div>
+      </section>
+
+      <section id="task-section" class="task-section" aria-label="Task list">
+        <ul id="task-list" class="task-list"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No tasks found</p>
+          <p class="empty-sub">Add a new task above or try a different filter.</p>
+        </div>
+
+        <div id="history-panel" class="history-panel" aria-label="Task Activity History" hidden>
+          <div class="history-header">
+            <h2 class="history-heading">Task Activity History</h2>
+            <button type="button" id="clear-history" class="btn-ghost btn-ghost-danger" disabled>
+              Clear History
+            </button>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+          <div id="history-empty" class="empty-state" hidden>
+            <p class="empty-title">No activity history yet</p>
+            <p class="empty-sub">Actions like adding, completing, editing, or deleting tasks will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        &copy; 2026 Adarsh Sanoj Kanoujia | Built for TXON Web Development Internship &middot;
+        <a href="https://github.com/adarshkan2006" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
