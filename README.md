@@ -2,6 +2,8 @@
 
 A responsive, dark-mode **Dynamic To-Do List (CRUD)** web application built with pure **HTML5, CSS3, and Vanilla JavaScript** for the **TXON Web Development Internship (Week 03 — Task 03)**.
 
+Live Demo: https://adarshkan2006.github.io/TXON_03/
+
 ## Features
 - **Create Tasks:** Add tasks with priority levels (`High`, `Medium`, `Low`), `Enter` key support, and inline empty-input validation.
 - **Read & Display:** Clean task cards with priority badges, creation timestamps, live counters (`Total`, `Active`, `Completed`), and friendly empty-state feedback.
